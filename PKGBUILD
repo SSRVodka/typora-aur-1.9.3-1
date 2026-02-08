@@ -15,7 +15,7 @@ optdepends=(
 	'pandoc: Import/export for extra file formats')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
-download_url=("https://downloads.typora.io/linux")
+download_url=("https://github.com/SSRVodka/typora-aur-1.9.3-1/releases/download/1.9.3")
 source_x86_64=("${download_url}/${_pkgname}_${pkgver}_amd64.deb")
 source_aarch64=("${download_url}/${_pkgname}_${pkgver}_arm64.deb")
 sha1sums_x86_64=('f4780590cf073c14f20e34393d52035a1c3b0da9')
