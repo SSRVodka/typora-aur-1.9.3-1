@@ -10,6 +10,7 @@ arch=('x86_64' 'aarch64')
 license=('custom:"Copyright (c) 2015 Abner Lee All Rights Reserved."')
 url="https://typora.io/"
 depends=('gtk3' 'libxss')
+options=('!debug')
 optdepends=(
 	'noto-fonts-emoji: Or some other emoji font to see emojis'
 	'pandoc: Import/export for extra file formats')
@@ -23,10 +24,21 @@ sha1sums_aarch64=('3130eab4cc27cb0c0ab68ba757789b8a9bf4d271')
 
 package() {
 	bsdtar -xf data.tar.xz -C "$pkgdir/"
+	# remove lintian overrides
 	rm -rf "$pkgdir/usr/share/lintian/"
 	chmod 4755 "$pkgdir/usr/share/typora/chrome-sandbox"
+	# replace bin link with custom launch script
+	rm -rf "$pkgdir/usr/bin/$pkgname"
+	install -m755 "$srcdir/$pkgname.sh" "$pkgdir/usr/bin/$pkgname"
+	# move license to correct path
+	install -Dm644 "$pkgdir/usr/share/doc/$pkgname/copyright" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+	# delete previous copyright path
+	rm "$pkgdir/usr/share/doc/$pkgname/copyright"
+	# delete doc dir if empty
+	rmdir --ignore-fail-on-non-empty "$pkgdir/usr/share/doc/$pkgname" "$pkgdir/usr/share/doc"
 	# Remove write permission for group/other
 	chmod -R go-w "$pkgdir/usr/share/typora/resources/node_modules"
+	# remove change log from application comment
 	sed -i '/Change Log/d' "$pkgdir/usr/share/applications/typora.desktop"
 	find "$pkgdir" -type d -exec chmod 755 {} \;
 }
