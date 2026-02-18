@@ -14,11 +14,13 @@ options=('!debug')
 optdepends=(
 	'noto-fonts-emoji: Or some other emoji font to see emojis'
 	'pandoc: Import/export for extra file formats')
+source=("$_pkgname.sh")
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 download_url=("https://github.com/SSRVodka/typora-aur-1.9.3-1/releases/download/1.9.3")
 source_x86_64=("${download_url}/${_pkgname}_${pkgver}_amd64.deb")
 source_aarch64=("${download_url}/${_pkgname}_${pkgver}_arm64.deb")
+sha256sums=('889410bffb83a27f3c427e012eedf5aac7e087bc6700867b43c547123dcac2d7')
 sha1sums_x86_64=('f4780590cf073c14f20e34393d52035a1c3b0da9')
 sha1sums_aarch64=('3130eab4cc27cb0c0ab68ba757789b8a9bf4d271')
 
