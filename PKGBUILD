@@ -28,14 +28,14 @@ package() {
 	rm -rf "$pkgdir/usr/share/lintian/"
 	chmod 4755 "$pkgdir/usr/share/typora/chrome-sandbox"
 	# replace bin link with custom launch script
-	rm -rf "$pkgdir/usr/bin/$pkgname"
-	install -m755 "$srcdir/$pkgname.sh" "$pkgdir/usr/bin/$pkgname"
+	rm -rf "$pkgdir/usr/bin/$_pkgname"
+	install -m755 "$srcdir/$_pkgname.sh" "$pkgdir/usr/bin/$_pkgname"
 	# move license to correct path
-	install -Dm644 "$pkgdir/usr/share/doc/$pkgname/copyright" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+	install -Dm644 "$pkgdir/usr/share/doc/$_pkgname/copyright" "$pkgdir/usr/share/licenses/$_pkgname/LICENSE"
 	# delete previous copyright path
-	rm "$pkgdir/usr/share/doc/$pkgname/copyright"
+	rm "$pkgdir/usr/share/doc/$_pkgname/copyright"
 	# delete doc dir if empty
-	rmdir --ignore-fail-on-non-empty "$pkgdir/usr/share/doc/$pkgname" "$pkgdir/usr/share/doc"
+	rmdir --ignore-fail-on-non-empty "$pkgdir/usr/share/doc/$_pkgname" "$pkgdir/usr/share/doc"
 	# Remove write permission for group/other
 	chmod -R go-w "$pkgdir/usr/share/typora/resources/node_modules"
 	# remove change log from application comment
